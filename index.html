@@ -1,227 +1,140 @@
-<!DOCTYPE html>
-<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studietrainer wiskunde</title>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><title>Vakdidactiek wiskunde in 9 dagen</title>
+<meta name="claude:search" content="Studieplanner in 9 dagen voor Vakdidactiek A Wiskunde. Actieve verwerking per onderwerp, flashcards, invuloefeningen, open vragen, proefexamen, foutenbak en een 25/5-timer in een rustig ontwerp.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f1;--card:#fbfcfc;--ink:#1f3034;--mut:#546669;--line:#cbd8d6;--acc:#245e60}
-body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 system-ui,sans-serif}
-header,main{max-width:640px;margin:auto;padding:16px}
-button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 16px}
-button{cursor:pointer}:focus-visible{outline:3px solid var(--acc)}
-.p{background:var(--acc);color:#fff;border-color:var(--acc)}
-.big{font-size:1.4rem;padding:20px 32px;width:100%}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
-.box{background:var(--card);border-radius:12px;padding:24px;margin:16px 0}
-.home{text-align:center;margin-top:14vh}progress{width:100%;height:12px;accent-color:var(--acc);margin-top:32px}
-input[type=text],textarea{width:100%;box-sizing:border-box}
-mark{background:#dcebe4;color:inherit}small{color:var(--mut)}
-summary{cursor:pointer}header .row{justify-content:space-between}
-.focus #menu{display:none}
-#brk{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;text-align:center;padding:24px}
-#grid{display:grid;grid-template-columns:repeat(3,90px);gap:8px;justify-content:center;margin:20px}
-#grid button{height:90px}#grid .on{background:var(--acc)}
+:root{--bg:#ecebe4;--card:#f8f7f2;--ink:#2e3a3a;--soft:#667270;--line:#d5d5ca;--acc:#2f6f6a;--on:#f8f7f2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2425;--card:#263031;--ink:#e3e4dc;--soft:#a3ada9;--line:#3b4747;--acc:#8cc3ba;--on:#182020;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d2425;--card:#263031;--ink:#e3e4dc;--soft:#a3ada9;--line:#3b4747;--acc:#8cc3ba;--on:#182020;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 'Atkinson Hyperlegible',Verdana,sans-serif}
+main{max-width:640px;margin:auto;padding:84px 18px 60px}h1,h2{font-family:'Source Serif 4',Georgia,serif;line-height:1.3;margin:0 0 14px}h1{font-size:2rem}h2{font-size:1.4rem}
+.card{background:var(--card);border-radius:16px;padding:22px;box-shadow:0 2px 14px #2e3a3a12;margin-bottom:16px}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 16px;cursor:pointer;margin:4px 6px 4px 0}
+button.p{background:var(--acc);color:var(--on);border-color:var(--acc)}button.big{width:100%;font-size:1.3rem;padding:18px;margin-top:28px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc)}
+textarea{width:100%;min-height:110px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.bar{display:flex;gap:4px}.bar i{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar b{display:block;height:100%;background:var(--acc)}
+.soft{color:var(--soft);font-size:.92rem}label{display:block;margin:8px 0}
+#menuB{position:fixed;left:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5}
+#pill{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:2px 4px 2px 14px;font-size:.9rem}
+#pill button{border:0;padding:4px 10px;margin:0}
+#ov{position:fixed;inset:0;background:var(--bg);z-index:4;overflow:auto;display:none}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.grid button{margin:0;padding:14px}
 </style></head><body>
-<header><details id="menu"><summary>Menu</summary><nav class="row" id="nav" style="justify-content:flex-start"></nav><select id="ch" aria-label="hoofdstuk" onchange="ch=+this.value"></select></details>
-<div class="row" id="bar"><span id="clock"></span><button id="stop" onclick="stop();home()">Stop</button></div></header>
-<main id="m"></main>
-<div id="brk"><h2 id="bt"></h2><p>Rol je schouders en kijk ver weg, of tik het donkere vak aan.</p><p>Score: <b id="sc">0</b></p><div id="grid"></div><button class="p" onclick="back()">Terug naar studeren</button></div>
+<button id="menuB">Menu</button><div id="pill"><span id="time"></span> <button id="pp"></button></div>
+<main id="m"></main><div id="ov"><main id="o"></main></div>
 <script>
-const CH=["Alles","Onderwijs en wiskunde","Strategieën en theorie","Getallenleer en taal","Algebra","Meetkunde","Bewijzen"],TODO='[Zelf aanvullen uit boek/slides]';
-const C=`1~Wat is de algemene doelstelling van ons wiskundeonderwijs, en welke drie zaken horen daarbij?~Inleiding tot de vakwetenschap, bepaald door vragen van de [maatschappij]: [denkvermogen] ontwikkelen, [basiskennis] leren en leren [toepassen] in reële situaties.~Denken, kennen, gebruiken.~Niet enkel kennis noemen.~Drie doelen: denken, kennen, doen.
-1~In welke vijf segmenten worden de doelen van het wiskundeonderwijs opgedeeld?~Weten [dat], weten [waarom], weten [hoe], weten over [weten] en [houding/attitude].~Feiten, begrip, aanpak, reflectie, zin.~"Waarom" is begrijpen, "hoe" is aanpakken.~Dat, waarom, hoe, weten, houding.
-1~Welke drie visies op wiskundeonderwijs beschrijft de cursus?~Wiskunde als [bouwwerk], als [activiteit] en als onderdeel van een [levensecht probleem].~Eerst theorie; zelf ontdekken; echte problemen mogen aanpakken en falen.~Kritiek op visie 2: te weinig uitdaging en voorbereiding op exacte studies.~Van theorie naar leven.
-1~Wat is het verschil tussen de minimumdoelen basisgeletterdheid en basisvorming?~Basisgeletterdheid is te bereiken door een [individuele] leerling (code [ET BG]). Basisvorming: minstens [70%] van de leerlingen (code [ET]).~Minimum om mee te draaien tegenover doel voor de meerderheid.~Let op de letters BG.~BG = basisgeletterdheid.
-1~Wat is het verschil tussen de horizontale en de verticale leerlijn?~Horizontaal: praktische toepassingen en coördinatie met andere [vakken]. Verticaal: geleidelijke [opbouw] op voorkennis.~Breedte tegenover diepte.~Verwissel ze niet.~Getallenleer: van cijferen naar algebra.
-1~Welke vier kenmerken van de wiskunde beschrijft de cursus?~[Precisie] en bewijzen, [abstractie] en generalisatie, [probleemoplossen] en [modelleren].~Exact, algemeen, oplossen, vertalen van en naar de praktijk.~Modelleren gaat in twee richtingen.~Discriminant: voorbeeld van generaliseren.
-1~Hoe verschilt de visie van Georges Papy van die van Hans Freudenthal?~Papy: vertrekken van [verzamelingenleer], structuren en logica. Freudenthal: wiskunde als [menselijke activiteit], via [mathematiseren].~Formeel tegenover realiteit.~Papy: te abstract. Freudenthal: soms te weinig inoefening.~Papy (Vlaanderen), Freudenthal (Nederland).
-1~Wat is het verschil tussen horizontaal en verticaal mathematiseren?~Horizontaal: de [werkelijkheid] in wiskundige termen. Verticaal: de [wiskunde] zelf organiseren en abstraheren.~Context naar wiskunde, dan wiskunde naar hogere wiskunde.~Een algemene formule opstellen is volgens de cursus verticaal.~Sponsorloop: tabel, dan formule.
-1~Wat wordt bedoeld met geleide heruitvinding?~Leerlingen [herontdekken] actief wiskunde met [ondersteuning] (scaffolding).~Zelf vinden, niet alleen.~Het is geen vrij ontdekken.~Steun: materiaal, leerkracht, medeleerlingen.
-2~Uit welke zes leerstappen bestaat het 6E-model, in de juiste volgorde?~[Evalueren] begincompetenties, [Engageren], [Exploreren], [Empirische] kennis toepassen, [Expliciteren], [Eindcompetenties] consolideren.~Ophalen, boeien, ontdekken, proberen, formuleren, inoefenen.~Elke fase te gedetailleerd vertraagt de les.~Model van Bart Windels; constructivistische instructie.
-2~Welke drie fasen doorloop je in het CSA-model, en welke taal hoort bij elke fase?~[Concreet] (contexttaal), [Schematisch/visueel] (tussentaal), [Abstract] (wiskundetaal).~Context stap voor stap loslaten.~Contexten kunnen ruis geven; taalzwakke leerlingen struikelen.~Ook CVA-model.
-2~Welke drie stappen doorloopt een leerling volgens het drieslagmodel?~[Plannen], [uitvoeren], [reflecteren].~Betekenis geven, rekenen, controleren.~Leerlingen reflecteren niet vanzelf.~Van Groenestijn (2011).
-2~Welke niveaus van handelen en voorstellen onderscheidt het handelingsmodel?~[Informeel] handelen, [concreet] voorstellen, [abstract] voorstellen, [formeel] handelen.~Van zelf doen naar formeel rekenen.~Leerlingen gaan vaak te snel naar formeel.~Van Groenestijn; met verwoorden en mentaal handelen.
-2~Welke drie soorten begrijpen onderscheidt de cursus?~[Receptief], [reproductief] en [inzicht].~Herkennen, navertellen, toepassen op iets nieuws.~"Ik snap het" kan louter receptief zijn.~Inzicht = transfer. Wiskundevoorbeeld bij receptief begrijpen: [Zelf aanvullen uit boek/slides]
-2~Wat is het verschil tussen assimileren en accommoderen?~Assimileren: nieuwe info [inpassen] in een schema. Accommoderen: het schema [aanpassen].~Past het, of moet je verbouwen?~Niet verwisselen.~Piaget, cognitieve schema's.
-2~Wat houdt het constructivisme in, en welke kritiek komt uit de cognitieve psychologie?~Leren is [kennisconstructie]. Kritiek: minimale sturing belast het [werkgeheugen].~Leerlingen bouwen zelf op voorkennis.~Puur ontdekken is niet altijd efficiënt.~6E combineert dit met sterke docentsturing.
-2~Wat is het verschil tussen een wiskundig begrip als proces en als object?~Proces: een [handeling] uitvoeren. Object: het [resultaat] of begrip waarmee je verder werkt.~Doen tegenover ding.~Eenzelfde begrip kan beide zijn.~Functievoorschrift opstellen, dan bestuderen.
-3~Wat is het verschil tussen een onbekende, een variabele en een parameter?~Onbekende: nog te [bepalen] waarde. Variabele: [verzameling] mogelijke waarden. Parameter: gekozen [constante] die vorm of ligging bepaalt.~Zoeken, variëren, instellen.~Dezelfde letter kan een andere rol hebben.~(m−1)x+2=0: m is parameter.
-3~In welke volgorde voer je bewerkingen uit?~[Haakjes], [machten en wortels], [vermenigvuldigen en delen], [optellen en aftrekken].~Gelijke rang: van links naar rechts.~Maal gaat niet vóór delen.~Het Mannetje Won Van De Oude Aap.
-3~Wat gebeurt er als je de haakjes wegwerkt in −(3+5), en waarom maken leerlingen hier fouten?~Elk teken binnen de haakjes [omdraaien]: [−3−5].~Neem het tegengestelde van alles.~Fout: 3−5.~Toverstokje dat elk teken omdraait.
-3~Wat zijn de exacte regels voor (A+B)² en voor (A−B)(A+B)?~(A+B)² = [A²+2AB+B²]; (A−B)(A+B) = [A²−B²].~Kwadraten en dubbel product.~Dubbel product niet vergeten.~Toegevoegde tweetermen geven verschil van kwadraten.
-4~Welke vijf rollen kan een variabele hebben?~[Plaatshouder], [onbekende], [veralgemeend getal], [veranderlijk getal], [parameter].~Invullen, zoeken, algemeen, veranderen, instellen.~Onbekende is niet hetzelfde als veranderlijke.~Parameter = slapende variabele.
-4~Welke drie misconcepties bij variabelen komen het meest voor?~De [omkeerfout], het [letter-als-object]probleem, het [verwachte-antwoord]probleem.~6S=P i.p.v. S=6P; a als appel; een getal willen als uitkomst.~Letters staan voor getallen.~Zes keer zoveel studenten als professoren.
-4~Wat is het verschil tussen een gelijkheid, een vergelijking en een ongelijkheid?~Gelijkheid: [waar of onwaar]. Vergelijking: gelijkheid met [onbekenden]. Ongelijkheid: met [<, >, ≤ of ≥].~Bewering, vraag, ordening.~2×5=12 is een (onware) gelijkheid.~2x+3=11 geeft x=4.
-4~Welke vier problemen maken vergelijkingen moeilijk voor leerlingen?~Onbekende [identificeren], betekenis van het [gelijkheidsteken], [structuren] herkennen, inzicht in [equivalentie].~= betekent niet "reken uit".~3x+12=5x−18 voelt vreemd.~Balansmethode: keten van equivalente vergelijkingen.
-4~Welke vier methodes kun je gebruiken om een vergelijking op te lossen?~[Balans]methode, [omkeer]methode, [bordjes]methode, [grafisch] oplossen.~Evenwicht, terugrekenen, afdekken, snijpunt.~Omkeren is handig als x maar één keer voorkomt.~3x+4=19 geeft x=5.
-4~Wat is het verschil in doel tussen een formule, een vergelijking en een functievoorschrift?~Formule [beschrijft een verband]; vergelijking vraagt naar [oplossingen]; functievoorschrift [definieert een functie].~Het verschil zit in het doel.~Ze zien er hetzelfde uit.~Telkens met =.
-4~Uit welke drie elementen bestaat symbol sense?~[Globaal] kijken, [strategische] vaardigheden, algebraïsch [redeneren].~Structuur zien, slim kiezen, begrijpen waarom.~Meer dan procedures.~x²−9=0: niet met de discriminant.
-4~Welke vier stappen heeft de leerlijn voor het werken met formules?~[Patronen] en formules, afkorten en [vereenvoudigen], [klassen] van formules, formules bij andere [vakken].~Woorden, letters, soorten, transfer.~Start niet meteen met letters.~Eerst een woordformule.
-5~Wat is het verschil tussen synthetische en analytische meetkunde?~Synthetisch: met [axioma's], definities en logica, zonder coördinaten. Analytisch: met [coördinaten] en vergelijkingen.~Figuren of algebra.~Synthetisch gebruikt geen assenstelsel.~Euclides tegenover Descartes.
-5~Wat kan een leerling op elk van de Van Hiele-niveaus 0 tot 3?~0: figuur als [geheel]. 1: losse [eigenschappen]. 2: [informele] deductie (verbanden). 3: [theoretische] deductie.~Zien, beschrijven, verbinden, bewijzen.~Definitie van niveau 2 werkt niet op niveau 0.~Pas je taal aan het niveau aan.
-5~Uit welke drie fasen bestaat de leerlijn meetkunde?~[Kijk]meetkunde; [oppervlakte], omtrek en volume; [ruimte]meetkunde.~Kijken, meten, redeneren in 3D.~Omtrek is rand, oppervlakte is binnenkant.~Blokken, roosters, uitslagen.
-6~Welke vijf functies heeft een bewijs in het wiskundeonderwijs?~[Verificatie], [systematisering], [explicatie], [exploratie], [communicatie].~Dat, ordenen, waarom, ontdekken, delen.~Verificatie is "dat", explicatie is "waarom".~Niet elk correct bewijs verheldert.
-6~Welke fasen doorloop je wanneer je iets bewijst?~[Exploreren], [hypothese] formuleren, argumenten [identificeren], argumenten [ordenen], bewijs [opschrijven].~Verkennen, vermoeden, bouwstenen, ketting, neerschrijven.~Verloopt niet altijd lineair.~Handvat 1 van 6.
-6~Welke zes handvatten zijn er voor de opbouw van een bewijs?~Fasen, [heuristieken], [typen] bewijzen, beperkte [zoekruimte], [structuur] van neerschrijven, [fouten] herkennen.~Hulpmiddelen om te leren bewijzen.~Fasen zijn maar één handvat.~Geg., TB, Figuur, Bew.
-6~Welke vier typen bewijzen beschrijft de cursus?~[Direct], uit het [ongerijmde], door [contrapositie], [constructief].~Rechtstreeks, tegenspraak, niet-Q dan niet-P, voorbeeld bouwen.~Contrapositie is niet de omgekeerde stelling.~Kies volgens de bewering.
-1~Hoe definieert de cursus wiskunde?~Een [formele] wetenschap die onder andere getallen, [patronen] en abstracte [structuren] bestudeert.~De kunst van het zeker weten.~Meer dan rekenen.~Kenmerk: precisie.
-1~Welke drie punten uit de geschiedenis van wiskunde kun je gebruiken om te motiveren?~Van [praktische] problemen naar oplossingen; evolutie naar handige [notaties]; [patronen], tijd en ruimte begrijpen.~Nood, notatie, begrip.~Geef bij elk een voorbeeld.~Landmeten, symbolen, kalenders.
-1~Wat antwoord je een leerling die vraagt waarom we wiskunde moeten leren?~Om [logisch] te redeneren, de wereld [kritisch] te begrijpen, als [gereedschap] voor studies en jobs, en voor [zelfvertrouwen].~Denken, begrijpen, gebruiken, groeien.~Geef concrete voorbeelden.~Vier redenen.
-1~Wat betekent realistisch bij een wiskundeopgave, en waar let je op?~Een [voorstelbare], betekenisvolle context die uitnodigt tot [mathematiseren]. Let op haalbaarheid, herkenbaarheid en ruis.~De situatie moet niet echt gebeurd zijn.~Een louter decoratief verhaaltje.~Realistisch is voorstelbaar.
-2~Wat is de traditionele strategie, en wat zijn haar plus- en minpunten?~Voordoen, [nadoen], oefenen. Plus: snel succes, makkelijk te evalueren, weinig voorbereiding. Min: enkel [reproductie], weinig [inzicht] en transfer.~Kleine stappen en veel gelijke oefeningen.~Leerlingen kunnen maar enkele types oplossen.~Dril.
-2~Wat zijn de plus- en minpunten van het 6E-model?~Plus: duidelijk [houvast], leerboekonafhankelijk, sturing met [ontdekkend] leren. Min: steile [leercurve], gevaar van te trage lessen.~Sterk kader, maar je moet het oefenen.~Niet elke weglating of combinatie van fasen is verantwoord.~Na een vijftiental lessen wordt het een steun.
-2~Wat zijn de plus- en minpunten van het CSA-model?~Plus: geleidelijke opbouw naar [abstractie]. Min: contexten geven soms [ruis], emotionele blokkades of [taal]problemen.~Van tastbaar naar formeel.~Contexten zijn soms weinig authentiek.~Leerlingen niet laten vastzitten in de context.
-2~Wat zijn de plus- en minpunten van het drieslagmodel?~Plus: inzicht in het denken, bruikbaar voor [diagnostiek]. Min: geen kant-en-klare oplossing, [reflectie] en [transfer] gaan niet vanzelf.~Je ziet waar het misloopt.~Leerlingen stoppen bij de uitkomst.~Kijkwijzer.
-2~Wat zijn de plus- en minpunten van het handelingsmodel?~Plus: rekenontwikkeling [volgen] en anders uitleggen aan zwakke rekenaars. Min: leerlingen gaan te snel naar [formeel]; vraagt bewuste [observatie].~Helpt een stap terug te zetten.~Overgangen goed begeleiden.~Kijkwijzer.
-2~Wat zijn de gelijkenissen en verschillen tussen het drieslagmodel en het handelingsmodel?~Gelijk: zelfde [auteur] en kijkwijzer. Verschil: drieslag gaat over een [contextopgave] oplossen, handelingsmodel over de reken[ontwikkeling].~Oplossen tegenover groeien.~Haal drie stappen en vier niveaus niet door elkaar.~Van Groenestijn (2011).
-2~Wat is het gevaar van enkel met voorbeelden werken om tot een begrip te komen?~Onduidelijke of te weinig [gevarieerde] voorbeelden geven [ruis] en misbegrip.~De leerling onthoudt het verkeerde kenmerk.~Neveneffecten verstoren de boodschap.~Kies ook non-voorbeelden bij 6E.
-3~Welke tekenregels gelden voor twee tekens vlak na elkaar?~Gelijke tekens worden [plus], verschillende tekens worden [min].~+(+) en −(−) geven +; +(−) en −(+) geven −.~Alleen voor tekens vlak na elkaar.~Gelijke vrienden: plus; verschillende: ruzie.
-3~Hoe werk je haakjes weg als er een plusteken voor staat?~Elk getal binnen de haakjes [behoudt] zijn teken: a+(b−c) = [a+b−c].~Gewoon weglaten.~Bij een min ervoor draait alles om.~Zie min vóór haakjes.
-3~Hoe tel je twee gehele getallen op met hetzelfde of een verschillend toestandsteken?~Zelfde teken: teken behouden en absolute waarden [optellen]. Verschillend: teken van de [grootste] absolute waarde en [aftrekken].~−5+(−3)=−8 en −5+3=−2.~Kijk eerst naar de tekens.~Getallenas.
-3~Welke didactische denkmodellen gebruik je voor gehele getallen?~De [getallenas], de [thermometer], de [lift] en gekleurde [schijfjes].~Beelden in plaats van kale regels.~Niet enkel regels drillen.~Schijfjes heffen elkaar op.
-5~Wat is de definitie van meten?~~~~
-5~Hoe situeer je het metriek stelsel en het SI-stelsel historisch?~~~~
-5~Hoe breng je het omzetten van eenheden didactisch aan?~~~~Voorbeelden uit de cursus: herleidingstabel, referentiematen.
-3~Wat betekent het symbool ℕ en hoe lees je het?~Het betekent: de verzameling van de [natuurlijke] getallen.~Lees het als: de verzameling van de natuurlijke getallen.~~
-3~Wat betekent het symbool ℤ en hoe lees je het?~Het betekent: de verzameling van de [gehele] getallen.~Lees het als: de verzameling van de gehele getallen.~~
-3~Wat betekent het symbool ℚ en hoe lees je het?~Het betekent: de verzameling van de [rationale] getallen.~Lees het als: de verzameling van de rationale getallen.~~
-3~Wat betekent het symbool ℝ en hoe lees je het?~Het betekent: de verzameling van de [reële] getallen.~Lees het als: de verzameling van de reële getallen.~~
-3~Wat betekent het symbool ∅ of {} en hoe lees je het?~Het betekent: de [lege] verzameling.~Lees het als: de lege verzameling.~~
-3~Wat betekent het symbool ∈ en hoe lees je het?~Het betekent: is een [element] van.~Lees het als: is een element van.~~
-3~Wat betekent het symbool ∉ en hoe lees je het?~Het betekent: is [geen] element van.~Lees het als: is geen element van.~~
-3~Wat betekent het symbool ⊂ of ⊆ en hoe lees je het?~Het betekent: is een [deelverzameling] van.~Lees het als: is een deelverzameling van.~~
-3~Wat betekent het symbool ⊄ en hoe lees je het?~Het betekent: is [geen] deelverzameling van.~Lees het als: is geen deelverzameling van.~~
-3~Wat betekent het symbool ∪ en hoe lees je het?~Het betekent: de [unie] van verzamelingen.~Lees het als: de unie van verzamelingen.~~
-3~Wat betekent het symbool ∩ en hoe lees je het?~Het betekent: de [doorsnede] van verzamelingen.~Lees het als: de doorsnede van verzamelingen.~~
-3~Wat betekent het symbool A ∖ B en hoe lees je het?~Het betekent: het [verschil]: wel in A, niet in B.~Lees het als: het verschil: wel in A, niet in B.~~
-3~Wat betekent het symbool {x ∈ A | P(x)} en hoe lees je het?~Het betekent: de verzameling [bepaald] door een voorwaarde.~Lees het als: de verzameling bepaald door een voorwaarde.~~
-3~Wat betekent het symbool (a, b) en hoe lees je het?~Het betekent: een geordend [koppel]; (a, b) kan ook een open interval zijn.~Lees het als: een geordend koppel; (a, b) kan ook een open interval zijn.~~
-3~Wat betekent het symbool [a, b] en hoe lees je het?~Het betekent: een [gesloten] interval, grenzen inbegrepen.~Lees het als: een gesloten interval, grenzen inbegrepen.~~
-3~Wat betekent het symbool ]a, b[ en hoe lees je het?~Het betekent: een [open] interval, grenzen niet inbegrepen.~Lees het als: een open interval, grenzen niet inbegrepen.~~
-3~Wat betekent het symbool [a, b[ of ]a, b] en hoe lees je het?~Het betekent: een [halfopen] interval.~Lees het als: een halfopen interval.~~
-3~Wat betekent het symbool · of × en hoe lees je het?~Het betekent: [maal].~Lees het als: maal.~~
-3~Wat betekent het symbool : of ÷ of / en hoe lees je het?~Het betekent: [gedeeld] door.~Lees het als: gedeeld door.~~
-3~Wat betekent het symbool a | b en hoe lees je het?~Het betekent: a [deelt] b.~Lees het als: a deelt b.~~
-3~Wat betekent het symbool |a| en hoe lees je het?~Het betekent: de [absolute] waarde van a.~Lees het als: de absolute waarde van a.~~
-3~Wat betekent het symbool √ en hoe lees je het?~Het betekent: de [vierkantswortel].~Lees het als: de vierkantswortel.~~
-3~Wat betekent het symbool ± en hoe lees je het?~Het betekent: [plus-minus].~Lees het als: plus-minus.~~
-3~Wat betekent het symbool n! en hoe lees je het?~Het betekent: n [faculteit].~Lees het als: n faculteit.~~
-3~Wat betekent het symbool = en hoe lees je het?~Het betekent: is [gelijk] aan.~Lees het als: is gelijk aan.~~
-3~Wat betekent het symbool ≈ en hoe lees je het?~Het betekent: is [ongeveer] gelijk aan.~Lees het als: is ongeveer gelijk aan.~~
-3~Wat betekent het symbool ≠ en hoe lees je het?~Het betekent: is [niet] gelijk aan.~Lees het als: is niet gelijk aan.~~
-3~Wat betekent het symbool < en > en hoe lees je het?~Het betekent: is strikt [kleiner] of groter dan.~Lees het als: is strikt kleiner of groter dan.~~
-3~Wat betekent het symbool ≤ en ≥ en hoe lees je het?~Het betekent: is kleiner of groter dan of [gelijk] aan.~Lees het als: is kleiner of groter dan of gelijk aan.~~
-3~Wat betekent het symbool ≪ en ≫ en hoe lees je het?~Het betekent: is [veel] kleiner of groter dan.~Lees het als: is veel kleiner of groter dan.~~
-3~Wat betekent het symbool ∼ of ∝ en hoe lees je het?~Het betekent: is recht [evenredig] met.~Lees het als: is recht evenredig met.~~
-3~Wat betekent het symbool ⇒ en hoe lees je het?~Het betekent: als ..., dan ... ([implicatie]).~Lees het als: als ..., dan ... (implicatie).~~
-3~Wat betekent het symbool ⇔ en hoe lees je het?~Het betekent: als en slechts als ([equivalentie]).~Lees het als: als en slechts als (equivalentie).~~
-3~Wat wordt in getallenleer en algebra bedoeld met “abscis”?~Het [eerste] coördinaatgetal (x-as) of de positie op een getallenas.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “ordinaat”?~Het [tweede] coördinaatgetal (y-as).~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “oorsprong”?~Het snijpunt van de assen, coördinaat [(0, 0)].~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “geijkte rechte”?~Een rechte waarop de punten voor [0 en 1] zijn vastgelegd.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “tweeterm”?~Een som of verschil van twee [eentermen].~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “absolute waarde”?~De [afstand] van een getal tot 0 op de getallenas.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “tegengestelde getallen”?~Zelfde absolute waarde, ander toestandsteken; hun som is [0].~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “inverse bewerkingen”?~Bewerkingen die elkaars effect [opheffen].~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “termen en som”?~Bij a+b zijn a en b de [termen] en is de uitkomst de som.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “aftrektal en aftrekker”?~Bij a−b is a het [aftrektal], b de aftrekker en de uitkomst het verschil.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “onbekende”?~Een letter voor een nog te [bepalen] waarde in een vergelijking.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “variabele”?~Een letter die een [verzameling] waarden kan aannemen.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “coëfficiënt”?~Het getal of de letter [vóór] een onbekende of variabele.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “parameter”?~Een zelf gekozen of contextgebonden [constante] die vorm of ligging bepaalt.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “generalisator”?~Een letter om een regel [algemeen] te formuleren.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “oplossingenverzameling”?~Alle waarden die de vergelijking [waar] maken.~~~
-3~Wat wordt in getallenleer en algebra bedoeld met “nulpunt”?~De x-waarde waarvoor de functiewaarde [0] is.~~~`.split('\n').map((l,i)=>{const[h,q,a,u,v,e]=l.split('~');return{id:'c'+i,h:+h,q,a,u,v,e}});
-const Q=`1~Hoeveel leerlingen moeten de basisvorming minstens halen?~70%~50%~100%
-1~Freudenthal vertrekt vanuit verzamelingenleer.~Onwaar~Waar
-2~Welke stap is E3?~Exploreren~Engageren~Expliciteren
-2~Het drieslagmodel en het handelingsmodel zijn van dezelfde auteur.~Waar~Onwaar
-3~Wat betekent 3 | 6?~3 is een deler van 6~6 is een deler van 3~absolute waarde
-3~]3, 5[ bevat de grenzen 3 en 5.~Onwaar~Waar
-4~In ax² + bx + c = 0 zijn a, b en c ...~parameters~onbekenden~plaatshouders
-4~Voor x² + 5 = 0 bestaan geen reële oplossingen.~Waar~Onwaar
-5~Op welk Van Hiele-niveau herkent men een figuur op uiterlijk?~Niveau 0~Niveau 1~Niveau 2
-5~Analytische meetkunde gebruikt coördinaten.~Waar~Onwaar
-6~"Als niet-Q, dan niet-P" bewijzen heet ...~contrapositie~uit het ongerijmde~constructief
-6~Explicatie toont vooral waarom iets waar is.~Waar~Onwaar
-1~Welke code hoort bij een eindterm basisgeletterdheid?~ET BG~ET BV~ET BA
-1~Verticaal mathematiseren betekent de werkelijkheid in wiskunde vertalen.~Onwaar~Waar
-2~Wat is een minpunt van de traditionele strategie?~Inzicht en transfer worden nauwelijks gestimuleerd~Ze vraagt veel voorbereiding~Ze is moeilijk te evalueren
-2~Welke taal hoort bij de schematische fase van CSA?~tussentaal~contexttaal~wiskundetaal
-2~Het 6E-model is van Bart Windels.~Waar~Onwaar
-2~Assimileren betekent dat je een schema grondig herstructureert.~Onwaar~Waar
-3~−(−) wordt een plusteken.~Waar~Onwaar
-3~Hoeveel is −5 + 3?~−2~2~−8
-3~Machten gaan vóór vermenigvuldigen.~Waar~Onwaar
-4~“6S = P” voor zes keer zoveel studenten als professoren is de ...~omkeerfout~letter-als-objectfout~verwachte-antwoordfout
-4~De omkeermethode is handig als x maar één keer voorkomt.~Waar~Onwaar
-5~Op Van Hiele-niveau 1 legt een leerling al logische verbanden tussen eigenschappen.~Onwaar~Waar
-6~Bij een bewijs uit het ongerijmde neem je aan dat de bewering niet klopt.~Waar~Onwaar`.split('\n').map((l,i)=>{const[h,q,...o]=l.split('~');return{id:'q'+i,h:+h,q,o,mc:1}});
-const P={1:["Verkennen: kaarten H1|kaart|1","Kernoverzicht H1|spiek|1"],2:["Kaarten H1|kaart|1","Invullen H1|cloze|1","Overzicht H2|spiek|2","Kaarten H2|kaart|2","Invullen H2|cloze|2","Kaarten H3|kaart|3","Invullen H3|cloze|3","Toets H1 tot 3|toets|0"],3:["Foutenbak|fout|0","Invullen H3|cloze|3"],6:["Overzicht H4|spiek|4","Kaarten H4|kaart|4","Invullen H4|cloze|4","Kaarten H5|kaart|5","Invullen H5|cloze|5","Toets H4|toets|4","Toets H5|toets|5","Foutenbak|fout|0"],7:["Kaarten H6|kaart|6","Invullen H6|cloze|6","Toets H6|toets|6","Brede oefentoets|toets|0","Foutenbak|fout|0","Zwakke stof overzicht|spiek|0"],
-8:["Foutenbak|fout|0","Kaarten H1 en 2|kaart|1","Kaarten H2|kaart|2","Invullen H3|cloze|3","Oefentoets alles|toets|0","Open vragen H4|open|4","Open vragen H5|open|5","Foutenbak|fout|0","Proefexamen|toets|0","Open vragen H6|open|6","Invullen alles|cloze|0","Foutenbak|fout|0"],
-9:["Foutenbak|fout|0","Invullen H1|cloze|1","Invullen H2|cloze|2","Invullen H4|cloze|4","Proefexamen|toets|0","Open vragen alles|open|0","Foutenbak|fout|0","Drill H3|kaart|3","Drill H5 en 6|cloze|6","Drill H5|cloze|5","Laatste proefexamen|toets|0","Foutenbak|fout|0"]};
-const KEY='vda';let S={done:{},bad:{}};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
-const $=i=>document.getElementById(i),save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const V={home:'Start',plan:'Planning',kaart:'Flashcards',cloze:'Invullen',open:'Open vragen',toets:'Toets',fout:'Enkel wat ik mis',spiek:'Overzicht'};
-let view='home',ch=0,list=[],cur,shown,total,good;
+// [titel, volledige vraag, taaktype, opdracht, kernpunten ({..}=invulwoord)]
+const T=[
+["Doel van het wiskundeonderwijs","Wat is de algemene doelstelling van ons wiskundeonderwijs en in welke vijf segmenten worden de doelen opgedeeld?",0,"Leg de doelstelling en de vijf segmenten in je eigen woorden uit.","Inleiding tot de vakwetenschap wiskunde, bepaald door de vragen van de huidige {maatschappij}|Denkvermogen ontwikkelen, {basiskennis} leren en leren toepassen in reële situaties|Weten dat (feiten, begrippen, technieken) en weten {waarom} (begrijpen, verbanden)|Weten {hoe} (probleemaanpak, redeneren, onderzoeken) en weten over weten (studievaardigheden, reflecteren)|Houding of {attitude}"],
+["Drie visies","Welke drie visies op wiskundeonderwijs zijn er en hoe verschillen ze?",1,"Vergelijk visie 1 en 2: wie doet wat, en wanneer komt de toepassing?","Wiskunde als {bouwwerk}: eerst definities, stellingen en bewijs; toepassing pas later|Wiskunde als {activiteit}: leerlingen ontdekken zelf verbanden via een herkenbaar probleem, zinvol voor elke leerling|Kritiek op visie 2: te weinig {abstractie} en voorbereiding op exacte studies|{Levensecht} probleem: kritisch omgaan met getalsmatige, ruimtelijke en statistische informatie; eigen aanpak; mogen falen"],
+["Minimumdoelen en leerlijnen","Wat is het verschil tussen basisgeletterdheid en basisvorming, en tussen de horizontale en verticale leerlijn?",1,"Zet de twee paren tegenover elkaar.","Basisgeletterdheid: te bereiken door de {individuele} leerling, om volwaardig mee te draaien (ET BG)|Basisvorming: door de overgrote meerderheid, minstens {70}% (ET)|{Horizontale} leerlijn: praktische toepassingen, afstemming met andere vakken en thema's|{Verticale} leerlijn: geleidelijke opbouw op voorkennis, bv. van cijferrekenen naar algebraïsch rekenen"],
+["Wat is wiskunde?","Hoe definieer je wiskunde en welke drie historische motivatiepunten kun je in de klas gebruiken?",3,"Bedenk bij één van de drie punten een eigen klasvoorbeeld.","Formele wetenschap over getallen, patronen en abstracte {structuren}: de kunst van het zeker weten|Van {praktische} problemen (landmeten, verdelen, handel, voorraden) naar oplossingen|Evolutie naar handige {notaties}, symbolen en systemen|Patronen, tijd, ruimte en wereld begrijpen (kalenders, sterrenkunde, bouw)"],
+["Vier kenmerken","Wat zijn de vier kenmerken van wiskunde?",3,"Geef bij elk kenmerk een voorbeeld.","{Precisie} in definiëren, redeneren, formaliseren en bewijzen; axioma's zijn de uitgangspunten|{Abstractie} en generalisatie: de discriminant geldt voor alle tweedegraadsvergelijkingen|{Probleemoplossen} staat centraal: wiskunde als menselijke activiteit|{Modelleren}: praktijkprobleem omzetten naar wiskunde en terug (weer, klimaat, netwerken)"],
+["Waarom wiskunde leren?","Een leerling vraagt: ‘Waarom moeten we wiskunde leren?’ Wat antwoord je?",0,"Antwoord alsof de leerling voor je staat.","Problemen ontleden en {logisch} redeneren in plaats van gokken|De wereld begrijpen en {kritisch} zijn voor cijfers en grafieken|{Gereedschap} voor andere vakken, studies en jobs|Persoonlijke groei en {zelfvertrouwen} door doorzetten"],
+["Papy en Freudenthal","Wat zijn de visies van Georges Papy en Hans Freudenthal, en welke kritiek kregen ze?",1,"Vergelijk beide: vertrekpunt en zwakke plek.","{Papy} (Vlaanderen): moderniseren vanuit verzamelingen, relaties, structuren, logica; Venndiagrammen|Kritiek op Papy: te {abstract}, formeel en wereldvreemd|{Freudenthal} (Nederland): wiskunde als menselijke activiteit; echte problemen mathematiseren|Kritiek op Freudenthal: te weinig inoefening, niet alles past in een context, vraagt sterke {begeleiding}"],
+["Realistisch en geleide heruitvinding","Wat betekent ‘realistisch’ bij een opgave en wat is geleide heruitvinding?",2,"Zoek de valkuil: beschrijf een slechte contextopgave en verbeter ze.","Realistisch: een {voorstelbare}, betekenisvolle context die uitnodigt tot mathematiseren; mag denkbeeldig zijn|Vermijd een louter {decoratief} verhaaltje|Let op haalbaarheid, herkenbaarheid, extra aannames en {ruis}|Geleide heruitvinding: leerlingen herontdekken actief, met steun van materiaal, leerkracht of medeleerlingen ({scaffolding})"],
+["Mathematiseren","Wat is het verschil tussen horizontaal en verticaal mathematiseren?",1,"Gebruik de sponsorloop om het verschil te tonen.","{Horizontaal}: een situatie van buiten de wiskunde in wiskundige termen beschrijven|Sponsorloop van 2 euro per rondje in een {tabel} zetten is horizontaal|{Verticaal}: de wiskunde zelf (re)organiseren, structureren, abstraheren|Van woordformule naar algemene formule en grafiek van {evenredigheid} is verticaal"],
+["Traditionele strategie","Wat houdt de traditionele strategie in, met plus- en minpunten?",0,"Leg uit en noem minstens twee plussen en twee minnen.","Kleine eenheden: voordoen, {nadoen}, oefenen met stijgende moeilijkheid|Plus: snel zelf aan de slag en snel {succes}|Plus: makkelijk te evalueren, weinig {voorbereiding}|Min: slechts een beperkt aantal oefentypes; {reproductie} zonder samenhang|Min: nauwelijks inzicht, flexibiliteit of {transfer}"],
+["6E-model","Wat is het 6E-model (Bart Windels) en wat zijn de zes stappen?",3,"Maak een ezelsbrug voor E1 tot E6.","Constructivistische instructie, sterk docentgestuurd; één nieuw begrip, stappen van 1 tot 10 min|E1 {Evalueren} begincompetenties, E2 {Engageren}|E3 {Exploreren} (voorbeelden, non-voorbeelden), E4 {Empirische} kennis toepassen (contextvrij)|E5 {Expliciteren} (definiëren, bewijzen), E6 Eindcompetenties {consolideren}"],
+["6E: plus en min","Wat zijn de plus- en minpunten van het 6E-model?",2,"Welke valkuil zou jij als beginner tegenkomen?","Plus: duidelijk houvast, {leerboekonafhankelijk}|Plus: sturing, motivatie, ontdekken én inoefening; gestructureerd en leuk|Plus: na een vijftiental lessen een echte steun; stappen mogen aangepast worden|Min: steile {leercurve}; docenten soms eerst kritisch|Min: te gedetailleerde fasen vertragen het tempo; niet elke combinatie is verantwoord"],
+["CSA-model","Welke stappen heeft het CSA/CVA-model en wat zijn de plus- en minpunten?",3,"Werk zelf een voorbeeld uit door de drie stappen.","{Concreet}: context of materiaal (contexttaal)|{Schematisch}/visueel: tabel, grafiek, getallenas (tussentaal)|{Abstract}: regels en formules (wiskundetaal)|Plus: geleidelijke opbouw, context motiveert en wordt losgelaten|Min: {ruis}, emotionele blokkades, beperkte authenticiteit, lastig voor {taalzwakke} leerlingen"],
+["Drieslagmodel","Wat is het drieslagmodel (Van Groenestijn, 2011), met plus en min?",0,"Leg de drie stappen uit met een eigen contextopgave.","{Plannen} (context betekenis geven tot kale som), {uitvoeren}, {reflecteren}|Plus: toont waar het fout loopt; voor toetsanalyse, observatie en eigen aanpak|Min: geen kant-en-klare oplossing; reflecteren is ongewoon; {transfer} niet automatisch"],
+["Handelingsmodel","Wat is het handelingsmodel en hoe verschilt het van het drieslagmodel?",1,"Noem gelijkenissen en verschillen.","{Informeel} handelen, voorstellen concreet, voorstellen abstract (denkmodellen), {formeel} handelen|Met aandacht voor verwoorden en mentaal handelen|Plus: ontwikkeling volgen, problemen signaleren, anders uitleggen aan zwakke rekenaars|Min: leerlingen gaan vaak te snel formeel; vraagt bewuste {sturing}|Gelijk: zelfde auteur, kijkwijzer. Verschil: drieslag = een opgave oplossen; handeling = {rekenontwikkeling}"],
+["Begrijpen en ruis","Welke drie soorten begrijpen zijn er en wat is het gevaar van enkel voorbeelden?",3,"Verzin een wiskundevoorbeeld per soort.","{Receptief}: zegt het te begrijpen maar kan er niets mee. Wiskundevoorbeeld: [Zelf aanvullen uit boek/slides]|{Reproductief}: navertellen in eigen woorden met eigen voorbeelden|{Inzicht}: doelbewust en juist toepassen op nieuwe problemen|Ruis: onduidelijke, verkeerde of te weinig {gevarieerde} voorbeelden geven misconcepties"],
+["Constructivisme","Waarvoor staat het constructivisme, wat zijn de sterktes en de kritiek, en wat is de link met 6E?",0,"Leg uit aan een medestudent.","Leren is actieve kennis{constructie} op basis van voorkennis|Plus: actief, inzicht, probleemoplossen, zelfregulering|Kritiek: puur ontdekken belast het {werkgeheugen}|6E combineert zelf ontdekken (E3, E4, E5) met sterke {docentsturing}"],
+["Schema's, proces en object","Wat is assimileren, accommoderen, en het verschil tussen proces en object?",1,"Zet beide paren tegenover elkaar met een voorbeeld.","Rijke schema's maken kennis goed bereikbaar; nieuwe kennis sluit aan op voorkennis|{Assimileren}: inpassen in een bestaand schema|{Accommoderen}: het schema aanpassen of herstructureren|{Proces}: een handeling uitvoeren (optellen op de getallenas)|{Object}: iets waarmee je verder redeneert (functievoorschrift met eigenschappen)"],
+["Begrippen getallenleer","Wat betekenen abscis, ordinaat, geijkte rechte, absolute waarde, tegengestelde getallen en de rekentermen?",3,"Teken een assenstelsel op papier en leg de begrippen erbij uit.","{Abscis}: eerste coördinaat (x); {ordinaat}: tweede (y); oorsprong (0,0)|Geijkte rechte: 0 en {1} liggen vast|Absolute waarde: {afstand} tot 0|Tegengestelde getallen: zelfde absolute waarde, ander toestandsteken, som 0|Termen geven een som; {aftrektal} − aftrekker = verschil; inverse bewerkingen heffen elkaar op"],
+["Letters en oplossingen","Wat is het verschil tussen onbekende, variabele, coëfficiënt, parameter, generalisator, oplossingenverzameling en nulpunt?",1,"Geef bij elk een eigen voorbeeld.","{Onbekende}: te bepalen waarde; variabele: kan veel waarden aannemen|{Coëfficiënt}: factor vóór de letter|{Parameter}: constante die vorm of ligging bepaalt|{Generalisator}: letter in een algemene regel|V: alle waarden die de vergelijking waar maken; {nulpunt}: x waarvoor f(x)=0|Tweeterm: som of verschil van twee eentermen"],
+["Volgorde en tekenregels","Wat zijn de volgorde van bewerkingen, de tekenregels en de regels voor haakjes?",2,"Zoek de fout in −(3+5) = 3−5 en leg uit.","Haakjes, machten en {wortels}, maal en delen, plus en min (links naar rechts)|Ezelsbrug: Het Mannetje Won Van De Oude Aap|Gelijke tekens worden {plus}, verschillende worden {min}|Min vóór haakjes: {elk} teken binnenin omdraaien: −(3+5) = −3−5"],
+["Gehele getallen en merkwaardige producten","Hoe tel je gehele getallen op en wat zijn de merkwaardige producten in woorden?",3,"Kies een denkmodel en leg −5+3 uit.","Zelfde teken: teken behouden, absolute waarden {optellen}|Verschillend teken: teken van de grootste absolute waarde, {aftrekken}|Modellen: getallenas, thermometer, lift, gekleurde schijfjes|(A±B)² = A² ± {2AB} + B²: kwadraten van de termen en dubbel product|(A−B)(A+B) = A² − B²: verschil van de {kwadraten}"],
+["Variabelen: vijf rollen","Wat is een variabele en welke vijf rollen kan ze spelen?",3,"Maak per rol een eigen voorbeeld.","Letter voor een getalwaarde die onbekend is, varieert of er niet toe doet|{Plaatshouder}: lege plaats of doosje|{Onbekende} (waarmaker): 5x+3=8|{Veralgemeend} getal: a+b=b+a|{Veranderlijk} getal: bij functies, onafhankelijk en afhankelijk|{Parameter}: slapende variabele, a, b, c in ax²+bx+c=0"],
+["Misconcepties bij variabelen","Wat zijn de drie meest voorkomende misconcepties bij variabelen?",2,"Zoek de fout: 6 keer zoveel studenten (S) als professoren (P), geschreven als 6S=P.","{Omkeerfout}: 6S=P in plaats van S=6P|{Letter-als-object}: a is een appel in plaats van een aantal|Verwacht {antwoord}: denken dat een uitkomst een getal moet zijn"],
+["Gelijkheid, vergelijking, balans","Wat is het verschil tussen gelijkheid, vergelijking en ongelijkheid, en hoe werkt de balansmethode?",1,"Los 3x+4=19 op en verwoord elke stap.","{Gelijkheid}: twee uitdrukkingen met =, waar of onwaar|{Vergelijking}: gelijkheid met onbekende(n); zoek de oplossingen|{Ongelijkheid}: vergelijking met <, >, ≤ of ≥|Balans: links en rechts {dezelfde} bewerking; delen enkel door een getal ≠ 0"],
+["Moeilijkheden en methodes","Wat maakt vergelijkingen moeilijk en welke oplosmethodes zijn er?",2,"Los 2x+4=14 op met twee methodes.","Onbekende identificeren; vormstructuren globaal herkennen|Het =-teken lezen als ‘{reken uit}’|{Equivalentie}: dezelfde oplossingsverzameling|{Omkeermethode}: pijlenketting terug; als x maar één keer voorkomt|{Bordjesmethode}: een deel afdekken|{Grafisch}: x van het snijpunt van linker- en rechterlid"],
+["Formules en leerlijn","Wat is een formule, en welke vier stappen heeft de leerlijn?",1,"Vergelijk formule, vergelijking en functievoorschrift.","Formule: beschrijft een {verband} tussen grootheden, algemeen geldig|Vergelijking vraagt oplossingen; voorschrift {definieert} een functie|Stap 1 {patronen}, woordformule; stap 2 afkorten met letters en vereenvoudigen|Stap 3 {klassen} van formules; stap 4 formules bij andere vakken"],
+["Symbol sense","Wat is symbol sense en wat zijn de drie elementen?",3,"Geef bij elk element een eigen voorbeeld.","Inzicht in de betekenis van algebra, meer dan procedures|{Globaal} kijken: structuur en patronen zien|{Strategisch}: slimste aanpak, wisselen van representatie (x²−9=0)|Algebraïsch {redeneren}: x²+5=0 heeft geen reële oplossing"],
+["Meten (gaten in je samenvatting)","Wat moet je nog aanvullen over meten en het metriek stelsel?",0,"Zoek dit op in boek of slides en schrijf het hier neer.","Definitie van meten: [Zelf aanvullen uit boek/slides]|Geschiedenis metriek stelsel en SI: [Zelf aanvullen uit boek/slides]|Didactiek van eenheden omzetten (bv. herleidingstabel, referentiematen): [Zelf aanvullen uit boek/slides]"],
+["Synthetische meetkunde","Wat is synthetische meetkunde en hoe verschilt ze van analytische?",1,"Vergelijk synthetisch en analytisch.","Bewijzen met {axioma's}, definities en logica, zonder coördinaten|Congruentie, gelijkvormigheid en symmetrie direct in de figuur; hulplijnen|{Analytisch} (Descartes): coördinaten en vergelijkingen, handig bij snijpunten en krommen"],
+["Van Hiele","Welke niveaus van meetkundig denken onderscheidt Van Hiele?",3,"Geef per niveau wat een leerling over een vierkant zou zeggen.","Niveau 0: figuur als {geheel}, op uiterlijk|Niveau 1: {beschrijvend}, losse eigenschappen zonder verbanden|Niveau 2: {informeel} deductief, verbanden en inclusieve definities|Niveau 3: {theoretisch} deductief, axioma's en bewijzen|Bied taal en opdrachten op het juiste niveau aan"],
+["Leerlijn meetkunde","Wat zijn de drie fasen van de leerlijn meetkunde?",3,"Bedenk per fase een lesactiviteit.","{Kijkmeetkunde}: waarnemen, benoemen, draaien en spiegelen|{Omtrek}, oppervlakte, volume: meten en formules opbouwen|{Ruimtemeetkunde}: uitslagen, aanzichten, doorsneden"],
+["Functies van bewijs","Wat zijn de vijf functies van een bewijs?",3,"Maak een ezelsbrug voor de vijf functies.","{Verificatie}: dát het waar is|{Systematisering}: ordenen in een logisch netwerk|{Explicatie}: waaróm het waar is|{Exploratie}: nieuwe dingen ontdekken|{Communicatie}: redeneringen delen en toetsen"],
+["Zes handvatten","Welke zes handvatten zijn er voor bewijzen, en wat zijn de fasen?",0,"Loop de fasen door en noem de andere handvatten.","Fasen: {exploreren}, hypothese, argumenten identificeren, ordenen, opschrijven (niet altijd lineair)|{Heuristieken}: hulplijn, achteruit redeneren, eenvoudig geval|Typen bewijzen|Beperkte {zoekruimte}: veel richtingen maakt zoeken lastig|Structuur: Gegeven, Te bewijzen, Figuur, Bewijs|{Fouten} in bewijzen herkennen"],
+["Typen bewijzen","Welke vier typen bewijzen zijn er?",1,"Wat is het verschil tussen ongerijmde en contrapositie?","{Direct}: van gegeven stap voor stap naar gevraagde|Uit het {ongerijmde}: neem aan dat het niet klopt, vind een tegenspraak|{Contrapositie}: bewijs niet-Q ⇒ niet-P|{Constructief}: een object expliciet construeren"]];
+const S="ℕ=natuurlijke getallen;ℤ=gehele getallen;ℚ=rationale getallen;ℝ=reële getallen;∅ of {}=lege verzameling;∈=is element van;∉=is geen element van;⊂ of ⊆=is deelverzameling van;⊄=is geen deelverzameling van;∪=unie;∩=doorsnede;A∖B=verschil: wel in A, niet in B;{x∈A | P(x)}=de verzameling bepaald door een voorwaarde (ook met :);(a,b)=geordend koppel (ook notatie voor open interval);[a,b]=gesloten interval;]a,b[=open interval;[a,b[ of ]a,b]=halfopen interval;· of ×=maal;: ÷ /=gedeeld door;a | b=a deelt b;|a|=absolute waarde;√=vierkantswortel;±=plus-minus (boven- en ondergrens);!=faculteit;=: is gelijk aan;≈=is ongeveer gelijk aan;≠=is niet gelijk aan;< en >=strikt kleiner en groter;≤ en ≥=kleiner/groter dan of gelijk aan;≪ en ≫=veel kleiner/groter dan;∼ of ∝=is recht evenredig met;⇒=als … dan (implicatie);⇔=als en slechts als (equivalent)".split(';').map(x=>x=='=: is gelijk aan'?['=','is gelijk aan']:x.split('='));
+// [stelling, juist|fout...]
+const Q=[["Welk percentage moet de basisvorming minstens behalen?","70%|50%|90%|100%"],["Waar of niet waar: ET BG staat voor basisgeletterdheid.","Waar|Niet waar"],["Wie vertrok vanuit verzamelingenleer?","Papy|Freudenthal|Windels|Van Hiele"],["Een woordformule omzetten naar een algemene formule is …","verticaal mathematiseren|horizontaal mathematiseren|assimileren|receptief begrijpen"],["Waar of niet waar: een realistische context moet echt gebeurd zijn.","Niet waar|Waar"],["Welke fase is E3 in het 6E-model?","Exploreren|Engageren|Expliciteren|Evalueren"],["Wat is de tweede stap van CSA?","Schematisch/visueel|Concreet|Abstract|Reflecteren"],["Wat is geen stap van het drieslagmodel?","Voorstellen|Plannen|Uitvoeren|Reflecteren"],["Waar of niet waar: puur ontdekkend leren is volgens cognitieve psychologie altijd efficiënt.","Niet waar|Waar"],["Een schema herstructureren heet …","accommoderen|assimileren|automatiseren|abstraheren"],["Waar of niet waar: ℤ ⊂ ℕ.","Niet waar|Waar"],["Wat is {1,2} ∩ {−1,2}?","{2}|{−1,1,2}|{1}|∅"],["In a − b heet b …","de aftrekker|het aftrektal|het verschil|de term som"],["Wat is −5 + 3?","−2|2|−8|8"],["Waar of niet waar: −(3+5) = 3−5.","Niet waar|Waar"],["In 5x+3=8 is x een …","onbekende|parameter|generalisator|coëfficiënt"],["Waar of niet waar: in het lager onderwijs wordt = vaak gelezen als ‘reken uit’.","Waar|Niet waar"],["Niveau 0 van Van Hiele betekent …","figuren als geheel herkennen|bewijzen schrijven|eigenschappen ordenen|axioma's kiezen"],["Welke functie van bewijs toont waarom iets waar is?","Explicatie|Verificatie|Exploratie|Communicatie"],["‘Als niet-Q dan niet-P’ bewijzen is …","contrapositie|direct bewijs|constructief bewijs|bewijs uit het ongerijmde"],["Waar of niet waar: een vergelijking is een vraag naar de oplossingen.","Waar|Niet waar"],["Waar of niet waar: synthetische meetkunde rekent met coördinaten.","Niet waar|Waar"]];
+// onderwerpen per sessie per dag
+const PLAN=[[[0,1],[2,3]],[[4],[5,6],[7,8],[9],[10,11],[12],[13,14],[15]],[[16,17],[18]],[],[],[[19,20],[21],[22,23],[24],[25],[26],[27],[28,29]],[[30],[31],[32],[33,34],"r","x"],"R","R"];
+const N=[2,8,2,0,0,8,6,12,12];
+const $=i=>document.getElementById(i),m=$('m'),o=$('o'),KEY='vdw9';
+let D={start:new Date().toDateString(),day:null,done:{},txt:{},ok:{},fout:[],t:{ph:'idle',left:1500,end:0,run:false}};
+try{Object.assign(D,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const rich=s=>esc(s).replace(/\{([^}]+)\}/g,'<b>$1</b>'),plain=s=>s.replace(/[{}]/g,'');
+const pts=i=>T[i][4].split('|');
+const today=()=>D.day??Math.min(8,Math.max(0,Math.round((new Date(new Date().toDateString())-new Date(D.start))/864e5)));
 const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-const full=a=>a?a.replace(/\[(.*?)\]/g,'<mark>$1</mark>'):TODO,inCh=x=>!ch||x.h==ch;
-const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/−/g,'-').toLowerCase().replace(/[^a-z0-9<>≤≥%-]/g,'');
-// automatische meerkeuze uit symbolen en begrippen
-const sym=C.filter(x=>/^Wat (betekent het symbool|wordt in getallenleer)/.test(x.q)),plain=x=>x.a.replace(/[\[\]]/g,'');
-const auto=()=>mix(sym).slice(0,6).map(x=>({id:x.id,h:3,q:x.q,mc:1,o:[plain(x),...mix(sym.filter(y=>y!=x&&y.q.slice(0,12)==x.q.slice(0,12))).slice(0,2).map(plain)]}));
-function chrome(){const work=S.mode=='work',study=!['home','plan'].includes(view);document.body.classList.toggle('focus',work||study);$('bar').style.display=work||study?'flex':'none';if(!work)$('clock').textContent=''}
-function go(v,c=ch){view=v;ch=c;$('ch').value=c;$('menu').open=false;const cs=C.filter(inCh),known=cs.filter(x=>x.a),as=(a,t)=>a.map(x=>({...x,t}));
-list=[];
-if(v=='kaart')list=mix(as(cs,'kaart'));
-if(v=='cloze')list=mix(as(known,'cloze'));
-if(v=='open')list=mix(as(known,'open'));
-if(v=='toets')list=mix([...mix(Q.filter(inCh)).slice(0,12),...(!ch||ch==3?auto():[]),...as(mix(known).slice(0,5),'cloze'),...as(mix(known).slice(0,4),'open')]);
-if(v=='fout')list=mix([...C,...Q].filter(x=>S.bad[x.id]&&inCh(x)).map(x=>({...x,t:x.mc?'':'kaart'})));
-total=list.length;good=0;draw()}
-function draw(){const m=$('m');shown=false;cur=null;chrome();
-if(view=='home')return home();
-if(view=='plan')return plan();
-if(view=='spiek')return m.innerHTML=CH.slice(1).map((n,i)=>ch&&ch!=i+1?'':`<details class="box"><summary>${n}</summary>${C.filter(x=>x.h==i+1).map(x=>`<p><b>${x.q}</b><br>${full(x.a)}${x.v?`<br><small>Let op: ${x.v}</small>`:''}</p>`).join('')}</details>`).join('');
-cur=list[0];if(!cur)return m.innerHTML=`<div class="box">${total?'Deze reeks is klaar.':'Hier staat niets te herhalen.'}<p><button class="p" onclick="go(view)">Nog een ronde</button></p></div>`;
-let h=`<div class="box"><h3>${cur.q}</h3>`;
-if(cur.mc){const o=cur.o.length==2?['Waar','Onwaar']:mix(cur.o);h+=o.map(t=>`<p><button class="opt" onclick="pick(this)">${t.replace(/</g,'&lt;')}</button></p>`).join('')}
-else if(cur.t=='cloze'){let n=0;h+=`<p>${cur.a.replace(/\[.*?\]/g,()=>`<mark>(${++n}) ______</mark>`)}</p>`+[...cur.a.matchAll(/\[(.*?)\]/g)].map((x,i)=>`<p><input type="text" data-a="${x[1]}" placeholder="(${i+1})"></p>`).join('')+`<button onclick="hint()">Hint</button> <button class="p" onclick="flip()">Controleer</button>`}
-else h+=(cur.t=='open'?'<textarea rows="5" placeholder="Schrijf je antwoord uit"></textarea>':'')+`<p><button class="p" onclick="flip()">Toon antwoord</button></p>`;
-m.innerHTML=h+'<div id="ans"></div></div>';m.querySelector('input,textarea')?.focus()}
-function flip(){if(shown||!cur||cur.mc)return;shown=true;
-document.querySelectorAll('[data-a]').forEach(i=>{const ok=norm(i.value)==norm(i.dataset.a);i.style.borderColor=ok?'green':'red';i.style.borderWidth='3px'});
-$('ans').innerHTML=`<hr><p>${full(cur.a)}</p>${[['In mensentaal',cur.u],['Valkuil',cur.v],['Ezelsbrug of verband',cur.e]].map(([n,t])=>t?`<p><b>${n}:</b> ${t}</p>`:'').join('')}<div class="row">${['Opnieuw','Moeilijk','Goed','Makkelijk'].map((t,i)=>`<button onclick="rate(${i+1})">${i+1} ${t}</button>`).join('')}</div>`;document.activeElement.blur()}
-function rate(r){const x=list.shift();if(r<3){S.bad[x.id]=1;list.splice(r==1?2:6,0,x)}else{delete S.bad[x.id];good++}save();total=Math.max(total,good);draw()}
-function pick(b){if(shown)return;shown=true;const ok=b.textContent==cur.o[0];if(ok){good++;delete S.bad[cur.id]}else S.bad[cur.id]=1;save();
-$('ans').innerHTML=`<p><b>${ok?'Juist.':'Fout.'}</b> Juiste antwoord: ${cur.o[0]}</p><button class="p" onclick="next()">Volgende (Enter)</button>`;b.blur()}
-function next(){list.shift();draw()}
-function hint(){document.querySelectorAll('[data-a]').forEach(i=>i.placeholder='begint met '+i.dataset.a.slice(0,2))}
-const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-const day=()=>S.start?Math.min(9,Math.max(1,today()-S.start+1)):1;
-const nextIx=d=>(P[d]||[]).findIndex((x,i)=>!S.done[d+'-'+i]);
-function home(){view='home';cur=null;chrome();const d=day(),b=P[d];let h=`<div class="home"><h1>Dag ${d}</h1>`;
-if(!b)h+='<p>Rustdag. Niet leren.</p>';else{const i=nextIx(d),done=b.filter((x,j)=>S.done[d+'-'+j]).length;
-h+=i<0?'<p>Klaar voor vandaag.</p>':`<p>${d>7?`Blok ${(i/4|0)+1} van 3, sessie ${i%4+1} van 4`:`Blok ${i+1} van ${b.length}`}</p><button class="p big" onclick="start(${d},${i})">Start 25 min sessie</button>`;
-h+=`<progress max="${b.length}" value="${done}" aria-label="voortgang vandaag"></progress>`}
-$('m').innerHTML=h+'</div>'}
-let pd;
-function plan(){const d=pd||day();$('m').innerHTML=`<div class="row">${[1,2,3,4,5,6,7,8,9].map(i=>`<button class="${i==d?'p':''}" onclick="pd=${i};plan()">${i}</button>`).join('')}</div><div class="box"><h3>Dag ${d}</h3>${!P[d]?'Rustdag. Geen taken.':P[d].map((s,i)=>{const k=d+'-'+i;return(d>7&&i%4==0?`<h4>Blok ${i/4+1} (2 uur)</h4>`:'')+`<div class="row"><input type="checkbox" aria-label="klaar" ${S.done[k]?'checked':''} onchange="S.done['${k}']=this.checked;save()"><span style="flex:1">${s.split('|')[0]}</span><button onclick="start(${d},${i})">Start</button></div>`}).join('')}<p><button onclick="S.start=today()-${d-1};save();home()">Dit is vandaag</button></p></div>`}
-let tick,ac;
-function start(d,i){ac=ac||new AudioContext();if(!S.start)S.start=today()-d+1;S.block=d+'-'+i;const[n,v,c]=P[d][i].split('|');begin('work',25);go(v,+c)}
-function beep(){try{ac.resume();[0,.3,.6].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.value=.08;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.15)})}catch(e){}}
-function begin(m,min){S.mode=m;S.end=Date.now()+min*6e4;save();run()}
-function run(){clearInterval(tick);$('brk').style.display=S.mode=='break'?'block':'none';if(S.mode=='break')game();chrome();tick=setInterval(update,250);update()}
-function update(){const s=Math.max(0,Math.ceil((S.end-Date.now())/1e3)),t=`${s/60|0}:${String(s%60).padStart(2,0)}`;document.title=t+' studietrainer';
-if(S.mode=='work')$('clock').textContent=t;else $('bt').textContent=s?'Reset: '+t:'De 5 minuten zijn om. Terug!';
-if(!s){clearInterval(tick);beep();if(S.mode=='work'){S.done[S.block]=true;begin('break',5)}else{$('grid').innerHTML='';S.mode='';save()}}}
-function stop(){clearInterval(tick);S.mode='';save();$('brk').style.display='none';document.title='Studietrainer wiskunde'}
-function back(){stop();const d=day(),i=nextIx(d);i<0?home():start(d,i)}
-function game(){let n=0,on;$('sc').textContent=0;$('grid').innerHTML='<button></button>'.repeat(9);const b=[...$('grid').children],set=()=>{b[on]?.classList.remove('on');on=(Math.random()*9)|0;b[on].classList.add('on')};b.forEach((x,i)=>x.onclick=()=>{if(i==on){$('sc').textContent=++n;set()}});set()}
-onkeydown=e=>{const typing=e.target.matches('textarea,input[type=text]');if(S.mode=='break')return;
-if(e.key=='Enter'&&!e.shiftKey){if(typing){e.preventDefault();flip()}else if(cur?.mc&&shown){e.preventDefault();next()}}
-if(typing||!cur)return;
-if(e.key==' '){e.preventDefault();flip()}if(shown&&!cur.mc&&'1234'.includes(e.key))rate(+e.key)};
-$('nav').innerHTML=Object.entries(V).map(([k,n])=>`<button onclick="pd=0;go('${k}')">${n}</button>`).join('');
-$('ch').innerHTML=CH.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
-home();if(S.mode){if(S.mode=='work'){const[d,i]=S.block?S.block.split('-'):[];if(d){const[n,v,c]=P[d][i].split('|');go(v,+c)}}run()}
+function el(p,html){const d=document.createElement('div');d.innerHTML=html;p.append(d);return d}
+function btn(p,label,f,c){const b=document.createElement('button');b.textContent=label;b.className=c||'';b.onclick=f;p.append(b);return b}
+function page(h){m.innerHTML='';scrollTo(0,0);return el(m,h)}
+function home(){const d=today(),n=N[d],k=D.done[d]||0;
+ if(!n){el(page(''),'<h1>Dag '+(d+1)+': rustdag</h1><p>Geen taken. Rust telt ook.</p>');return}
+ const i=Math.min(k,n-1);let title='Dag '+(d+1)+' — Blok '+(i+1)+' van '+n;
+ if(d>6)title='Dag '+(d+1)+' — Blok '+((i/4|0)+1)+' van 3, sessie '+(i%4+1)+' van 4';
+ const c=page('<h1>'+(k>=n?'Dag '+(d+1)+' is klaar':title)+'</h1><div class="bar" role="img" aria-label="'+k+' van '+n+' sessies klaar">'+Array.from({length:n},(_,j)=>'<i><b style="width:'+(j<k?100:0)+'%"></b></i>').join('')+'</div>');
+ if(k<n)btn(c,'Start 25 min',()=>{startFocus();task(d,k)},'p big')}
+function task(d,k){let p=PLAN[d];if(p==='R'){const s=k%4;return[()=>run(mix(keys('f')).slice(0,25),'Flashcards'),()=>run(mix(keys('c')).slice(0,20),'Invullen'),()=>run(mix(keys('o')).slice(0,7),'Open vragen'),()=>D.fout.length&&k%8==7?foutenbak():exam()][s]()}
+ const x=p[k];if(x==='r')return overview();if(x==='x')return exam();flow(x,0)}
+function flow(list,n){if(n>=list.length){const c=page('<div class="card"><h2>Onderwerpen van dit blok verwerkt</h2><p>Rest er tijd? Vertel ze hardop na zonder te kijken.</p></div>');btn(c,'Naar start',home,'p');return}
+ const i=list[n],t=T[i],P=pts(i);let j=0;
+ const step1=()=>{const c=page('<p class="soft">Stap 1: lees één stukje tegelijk</p><h2>'+esc(t[0])+'</h2><div class="card">'+rich(P[j])+'</div><p class="soft">'+(j+1)+' van '+P.length+'</p>');
+  if(j)btn(c,'Vorige',()=>{j--;step1()});btn(c,j<P.length-1?'Volgende stukje':'Nu zelf verwerken',()=>{j<P.length-1?(j++,step1()):step2()},'p')};
+ const step2=()=>{const c=page('<p class="soft">Stap 2: '+['leg in je eigen woorden uit','koppel en vergelijk','zoek de valkuil','bouw een ezelsbrug of voorbeeld'][t[2]]+'</p><h2>'+esc(t[1])+'</h2><p>'+esc(t[3])+'</p>');
+  area(c,'v'+i);const check=el(c,'');btn(c,'Controleer met checklist',()=>{check.innerHTML='<div class="card">Vink aan wat in je antwoord zit:'+P.map((x,a)=>'<label><input type="checkbox" data-a="'+a+'"'+(D.ok[i+'.'+a]?' checked':'')+'> '+rich(x)+'</label>').join('')+'</div>';
+   check.querySelectorAll('input').forEach(b=>b.onchange=()=>{D.ok[i+'.'+b.dataset.a]=b.checked;save()})});
+  btn(c,'Terug naar de kern',()=>{j=0;step1()});
+  btn(c,'Verder',()=>today()==0||i==28?flow(list,n+1):run(mix(keys('c').filter(x=>x.startsWith('c'+i+'.'))).slice(0,2),'Lichte check',()=>flow(list,n+1)),'p')};
+ step1()}
+function area(c,k){const a=document.createElement('textarea');a.value=D.txt[k]||'';a.setAttribute('aria-label','Jouw antwoord');a.placeholder='Typ hier, steekwoorden mogen';a.oninput=()=>{D.txt[k]=a.value;save()};c.append(a);return a}
+function keys(type){if(type=='s')return S.map((_,i)=>'s'+i);if(type=='q')return Q.map((_,i)=>'q'+i);
+ const a=[];T.forEach((t,i)=>{if(i==28)return;if(type=='c')pts(i).forEach((p,j)=>{if(p.includes('{'))a.push('c'+i+'.'+j)});else a.push(type+i)});return type=='f'?a.concat(keys('s')):a}
+function run(list,name,end){let n=0,good=0;const step=()=>{
+ if(n>=list.length){const c=page('<div class="card"><h2>'+name+' klaar</h2><p>'+good+' van '+list.length+' goed.</p></div>');btn(c,end?'Verder':'Naar start',end||home,'p');return}
+ const k=list[n],y=k[0],[i,j]=k.slice(1).split('.').map(Number);
+ const c=page('<p class="soft">'+name+': '+(n+1)+' van '+list.length+'</p>'),box=el(c,'');box.className='card';
+ const mark=ok=>{D.fout=D.fout.filter(x=>x!=k);if(ok)good++;else D.fout.push(k);save()},next=()=>{n++;step()};
+ const self=()=>{btn(c,'Wist ik',()=>{mark(1);next()},'p');btn(c,'Nog niet',()=>{mark(0);next()})};
+ if(y=='q'){const [q,a]=Q[i],A=a.split('|');box.innerHTML='<h2>'+esc(q)+'</h2>';let done;
+  mix(A).forEach(v=>btn(box,v,e=>{if(done)return;done=1;const ok=v==A[0];mark(ok);el(box,'<p><b>'+(ok?'Juist.':'Niet juist. Het antwoord is: '+esc(A[0]))+'</b></p>');btn(c,'Volgende',next,'p')}));return}
+ let answer;
+ if(y=='s'){box.innerHTML='<h2>Wat betekent het symbool '+esc(S[i][0])+' ?</h2>';answer=esc(S[i][1])}
+ else if(y=='c'){const p=pts(i)[j];box.innerHTML='<h2>'+esc(T[i][0])+': vul aan</h2><p>'+esc(p).replace(/\{[^}]+\}/g,'_____')+'</p>';area(box,k).value='';answer=rich(p)}
+ else{box.innerHTML='<h2>'+esc(T[i][1])+'</h2>';if(y=='o')area(box,k);answer='<ul>'+pts(i).map(p=>'<li>'+rich(p)+'</li>').join('')+'</ul>'}
+ const b=btn(c,'Toon antwoord',()=>{b.remove();el(box,'<hr>'+answer);self()},'p')};step()}
+function exam(){run([...mix(keys('q')).slice(0,10),...mix(keys('c')).slice(0,5),...mix(keys('s')).slice(0,5),...mix(keys('o')).slice(0,4)],'Proefexamen')}
+function foutenbak(){if(D.fout.length)run(mix(D.fout),'Foutenbak');else{const c=page('<div class="card">Je foutenbak is leeg. Wat je mist bij oefenen komt hier terecht.</div>');btn(c,'Naar start',home,'p')}}
+function overview(){page('<h1>Kernoverzicht</h1>'+T.map((t,i)=>'<details class="card"><summary>'+esc(t[0])+'</summary><ul>'+pts(i).map(p=>'<li>'+rich(p)+'</li>').join('')+'</ul></details>').join('')+'<details class="card"><summary>Symbolentabel</summary>'+S.map(s=>'<p><b>'+esc(s[0])+'</b>: '+esc(s[1])+'</p>').join('')+'</details>')}
+function plan(){const c=page('<h1>Dagplan</h1><p class="soft">Kies een dag of blok om het te openen.</p>');
+ N.forEach((n,d)=>{const box=el(c,'<b>Dag '+(d+1)+'</b> '+(!n?'rustdag':(D.done[d]||0)+' van '+n+' sessies'+(d>6?', 3 blokken van 2 uur':'')));box.className='card';
+  btn(el(box,''),'Maak dit vandaag',()=>{D.day=d;save();home()});
+  for(let k=0;k<n;k++){const x=PLAN[d]==='R'?['Flashcards','Invullen','Open vragen','Toets of foutenbak'][k%4]:PLAN[d][k]==='r'?'Kernoverzicht':PLAN[d][k]==='x'?'Eerste proefexamen':PLAN[d][k].map(i=>T[i][0]).join(', ');btn(box,(k+1)+'. '+x,()=>{D.day=d;save();task(d,k)})}})}
+$('menuB').onclick=()=>{const c=page('<h2>Menu</h2>');[['Start',home],['Dagplan',plan],['Flashcards',()=>run(mix(keys('f')),'Flashcards')],['Symbolen',()=>run(mix(keys('s')),'Symbolen')],['Invullen',()=>run(mix(keys('c')),'Invullen')],['Open vragen',()=>run(mix(keys('o')),'Open vragen')],['Meerkeuze en waar/niet waar',()=>run(mix(keys('q')),'Meerkeuze')],['Proefexamen',exam],['Foutenbak ('+D.fout.length+')',foutenbak],['Kernoverzicht',overview]].forEach(([l,f])=>btn(el(c,''),l,f))};
+let ac;
+function beep(){try{[0,.35,.7].forEach(s=>{const x=ac.createOscillator(),g=ac.createGain();x.connect(g);g.connect(ac.destination);x.frequency.value=660;g.gain.value=.12;x.start(ac.currentTime+s);x.stop(ac.currentTime+s+.2)})}catch(e){}}
+function arm(){try{ac=ac||new AudioContext();ac.resume();if(Notification.permission=='default')Notification.requestPermission()}catch(e){}}
+function notify(s){beep();document.title=s;try{new Notification(s)}catch(e){}}
+function startFocus(){arm();const t=D.t;if(t.ph!='focus'){Object.assign(t,{ph:'focus',end:Date.now()+15e5,run:true,day:today()})}else if(!t.run){t.end=Date.now()+t.left*1000;t.run=true}$('ov').style.display='none';save();tick()}
+$('pp').onclick=()=>{arm();const t=D.t;if(t.ph=='idle')return startFocus();if(t.run){t.left=Math.max(0,(t.end-Date.now())/1000);t.run=false}else{t.end=Date.now()+t.left*1000;t.run=true}save();tick()};
+function game(){o.innerHTML='';$('ov').style.display='block';const c=el(o,'<h2>Reset: tik 1 tot 16 op volgorde</h2><p>Max. 5 minuten. Sta gerust even recht.</p>');let next=1;const g=el(c,'');g.className='grid';
+ mix([...Array(16)].map((_,i)=>i+1)).forEach(v=>btn(g,v,function(){if(v==next){this.disabled=true;this.textContent='✓';if(next++==16)game()}}));
+ btn(c,'Terug aan het werk',()=>{D.t={ph:'idle',left:1500,run:false};save();document.title='Vakdidactiek wiskunde';$('ov').style.display='none';home();tick()},'p big')}
+function over(){o.firstChild&&(o.firstChild.querySelector('h2').textContent='De 5 minuten zijn om. Kom terug!')}
+function tick(){const t=D.t;let s=t.run?Math.max(0,(t.end-Date.now())/1000):t.left;
+ if(t.run&&s<=0){if(t.ph=='focus'){const d=t.day;D.done[d]=Math.min(N[d],(D.done[d]||0)+1);Object.assign(t,{ph:'reset',end:Date.now()+3e5});s=300;notify('Focus klaar: 5 min reset');game()}
+  else{Object.assign(t,{ph:'over',run:false,left:0});s=0;notify('Terug aan het werk');over()}save()}
+ const u=Math.ceil(s);$('time').textContent=(t.ph=='reset'||t.ph=='over'?'Reset ':'Focus ')+(u/60|0)+':'+String(u%60).padStart(2,'0');
+ $('pp').textContent=t.run?'Pauze':t.ph=='idle'?'Start':'Hervat';$('pp').hidden=t.ph=='over'}
+home();if(D.t.ph=='reset'||D.t.ph=='over'){game();if(D.t.ph=='over')over()}tick();setInterval(tick,500);save();
 </script></body></html>
